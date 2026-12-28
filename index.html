@@ -25,7 +25,7 @@ header h1{font-size:22px;font-weight:500}
 .lang button{padding:0 16px;font-weight:500;min-height:46px}.lang button:hover{background:var(--soft)}
 .lang button[aria-pressed=true]{background:var(--bg);color:var(--on)}
 .stage{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;max-width:1360px;width:100%;margin:0 auto}
-.frame{position:relative;overflow:hidden;border-radius:28px;background:var(--bg);transition:background .6s var(--ease);min-height:540px;display:grid;grid-template-rows:minmax(0,1fr);place-items:center}
+.frame{position:relative;overflow:hidden;border-radius:28px;background:var(--bg);transition:background .3s var(--ease);min-height:540px;display:grid;grid-template-rows:minmax(0,1fr);place-items:center}
 .frame canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-6px;border-radius:28px}.frame canvas:active{cursor:grabbing}
 .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:99px;padding:6px 16px;font-size:14px;font-weight:500;white-space:nowrap;pointer-events:none;transition:opacity .4s}.hint.off{opacity:0}
 .art{position:relative;height:min(520px,88%);aspect-ratio:400/480;transition:transform .7s var(--ease),opacity .45s}.art svg{width:100%;height:100%;display:block}
@@ -38,7 +38,7 @@ header h1{font-size:22px;font-weight:500}
 .steps{display:flex;border-bottom:1px solid #e1e3e1;margin-bottom:24px}
 .steps button{flex:1;position:relative;font-weight:500;font-size:15px;color:var(--mute);border-radius:12px 12px 0 0}.steps button:not(:disabled):hover{background:var(--soft)}.steps button:disabled{cursor:default}
 .steps button[aria-current],.steps .ok{color:var(--p)}.steps button[aria-current]::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--p)}
-.body{display:flex;flex-direction:column;gap:12px}.swap{animation:fade .45s var(--ease)}
+.body{display:flex;flex-direction:column;gap:12px}.swap{animation:fade .25s var(--ease)}
 .panel h2{font-size:clamp(28px,3vw,40px)}.where{color:var(--mute);font-size:15px}
 .big{font-size:clamp(17px,1.5vw,20px)}
 .row{display:flex;gap:8px;margin-top:auto;padding-top:24px}
@@ -68,10 +68,10 @@ label{font-weight:500;font-size:18px;display:block}input[type=range]{width:100%;
 .out{padding:clamp(24px,3vw,40px);border-radius:28px;min-height:200px;transition:background .4s,color .4s}.out h3{font-size:clamp(26px,2.6vw,36px);margin-bottom:10px}
 .note{font-size:14px;color:var(--mute);margin-top:12px;max-width:46em}
 footer{border-top:1px solid #e1e3e1;padding:32px max(16px,3vw);font-size:14px;color:var(--mute)}footer>div{max-width:1360px;margin:auto;display:grid;gap:10px}footer a{color:#0b57d0}
-.wait{opacity:0;transform:scale(.95)}.idea>div,.weeks div,.test>div{position:relative}.lit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 5px #a8c7fa,0 0 32px 8px #a8c7fa;opacity:0;animation:glow 1.3s var(--ease) both;animation-delay:var(--d,0s)}#test h2::after,.test>div:first-child::after{display:none}@keyframes glow{40%{opacity:1}100%{opacity:0}}.lit{animation:light 1.3s var(--ease) both;animation-delay:var(--d,0s)}
-#test h2.lit,.test>div:first-child.lit{animation-name:rise}@keyframes rise{from{opacity:0;transform:scale(.97)}}
-@keyframes light{0%{opacity:0;transform:scale(.95)}40%{opacity:1;transform:scale(1.012)}100%{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}}@keyframes ping{to{transform:scale(1.9);opacity:0}}
+.idea>div,.weeks div,.test>div{position:relative}.lit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 5px #a8c7fa,0 0 32px 8px #a8c7fa;opacity:0;animation:glow .8s var(--ease) both;animation-delay:var(--d,0s)}#test h2::after,.test>div:first-child::after{display:none}@keyframes glow{40%{opacity:1}100%{opacity:0}}.lit{animation:light .7s var(--ease) both;animation-delay:var(--d,0s)}
+#test h2.lit,.test>div:first-child.lit{animation-name:rise}@keyframes rise{from{transform:translateY(10px)}}
+@keyframes light{40%{transform:scale(1.012)}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}@keyframes ping{to{transform:scale(1.9);opacity:0}}
 .drop{position:fixed;z-index:20;left:0;top:0;width:128px;height:128px;padding:0;border-radius:50%;background:var(--bg);border:4px solid #fff;box-shadow:0 2px 6px #0003,0 10px 26px 4px #0003;touch-action:none;cursor:grab;visibility:hidden;opacity:0;transform:translate(var(--x,0),var(--y,0)) translateY(-70px) scale(.3);transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .25s,visibility 0s .6s,background .6s}
 .drop.in{visibility:visible;opacity:1;transform:translate(var(--x),var(--y));transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .25s,background .6s}
 .drop.held{cursor:grabbing;transform:translate(var(--x),var(--y)) scale(1.1);transition:opacity .25s}
@@ -199,7 +199,7 @@ const setOut=v=>{if(v==out)return;out=v;onHost();if(!G){D.querySelector('svg')?.
 if('IntersectionObserver' in window){
  new IntersectionObserver(es=>setOut(es[es.length-1].intersectionRatio<.2),{threshold:[0,.2,.4]}).observe($('frame'));
  if(!calm){const io=new IntersectionObserver(es=>{let hit=false;es.forEach(e=>{const c=e.target.classList;if(!e.isIntersecting){c.remove('lit');c.add('wait')}else if(e.intersectionRatio>=.15&&c.contains('wait')){c.remove('wait');c.add('lit');hit=true}});if(hit)blip()},{threshold:[0,.15,.3]});
-  document.querySelectorAll('.idea>div,#test h2,.weeks div,.test>div').forEach((e,i)=>{e.classList.add('wait');e.style.setProperty('--d',(i%3)*.08+'s');io.observe(e)})}}
+  document.querySelectorAll('.idea>div,#test h2,.weeks div,.test>div').forEach((e,i)=>{e.classList.add('wait');e.style.setProperty('--d',(i%3)*.05+'s');io.observe(e)})}}
 // 3D objects. If this cannot load, the flat drawings stay.
 const start3D=T3=>{
  const V=(x,y,z)=>new T3.Vector3(x,y,z),mat=(c,m=0,r=.7)=>new T3.MeshStandardMaterial({color:c,metalness:m,roughness:r});
@@ -253,7 +253,7 @@ const start3D=T3=>{
  c.onpointermove=e=>{if(!drag)return;goal+=(e.clientX-drag[0])*.011;if(e.pointerType=='mouse')tiltGoal=Math.max(-.5,Math.min(.6,tiltGoal+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];touchd()};
  c.onpointerup=c.onpointercancel=()=>drag=null;
  c.onkeydown=e=>{const k={ArrowLeft:-.35,ArrowRight:.35}[e.key];if(k){goal+=k;touchd();e.preventDefault()}};
- const tick=t=>{requestAnimationFrame(tick);if(!t0)t0=last=t;const dt=Math.min(.05,(t-last)/1000||0);last=t;slow=Math.max(0,slow+(dt>.03?1:-.5));if(slow>25&&pr>1){pr=Math.max(1,pr*.75);slow=0;R.setPixelRatio(pr);size()}const k=calm?1:1-Math.exp(-dt*5.5),o=kit[now];if(!o)return;
+ const tick=t=>{requestAnimationFrame(tick);if(!t0)t0=last=t;const dt=Math.min(.05,(t-last)/1000||0);last=t;slow=Math.max(0,slow+(dt>.03?1:-.5));if(slow>25&&pr>1){pr=Math.max(1,pr*.75);slow=0;R.setPixelRatio(pr);size()}const k=calm?1:1-Math.exp(-dt*9),o=kit[now];if(!o)return;
   sc+=(scrollY-sc)*k;const sp=host==fr?spot:-1;const pic=now==1;if(pic)goal=Math.max(-.2,Math.min(.2,goal));yaw+=(goal-yaw)*(drag?1:k);tilt+=(tiltGoal-tilt)*k;grow+=(1-grow)*k;
   o.rotation.set(tilt,pic?Math.max(-.24,Math.min(.24,yaw+(calm?0:Math.sin(sc*.006)*.2+(used||sp>=0?0:Math.sin((t-t0)*.0009)*.16)))):yaw+(calm?0:sc*.0042+(used||sp>=0?0:Math.sin((t-t0)*.0009)*.38)),0);o.scale.setScalar(grow);o.updateMatrixWorld(true);
   if(sp>=0){const p=spots[now][sp];aimGoal.set(p[0],p[1],p[2]).applyMatrix4(o.matrixWorld).multiplyScalar(.62)}else aimGoal.set(0,-.3,0);
